@@ -1,0 +1,12 @@
+# Local app settings
+.claude/
+
+# macOS
+.DS_Store
+
+# Raw and unused screenshot files (the case study uses the compressed versions)
+case-study/img/before-full.png
+case-study/img/before-hero-raw.jpg
+case-study/img/before-hero.jpg
+case-study/img/after-gallery.jpg
+case-study/img/after-approach.jpg

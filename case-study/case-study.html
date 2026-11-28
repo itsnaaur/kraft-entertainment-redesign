@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kraft Events Homepage Redesign: Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 22mm 20mm 24mm; @bottom-right { content: counter(page); font: 9pt "Source Sans 3", sans-serif; color: #8a8580; } @bottom-left { content: "Kraft Events  ·  Homepage redesign case study"; font: 9pt "Source Sans 3", sans-serif; color: #8a8580; } }
+  @page :first { @bottom-right { content: none; } @bottom-left { content: none; } }
+
+  :root { --ink: #1d1a18; --soft: #55504b; --mute: #8a8580; --rule: #e4e0db; --accent: #663434; --tint: #f6f4f1; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 10.4pt/1.62 "Source Sans 3", "Helvetica Neue", Arial, sans-serif; }
+  h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; color: var(--ink); }
+  h2 { font-size: 25pt; line-height: 1.1; margin: 0 0 6mm; break-after: avoid; }
+  h3 { font-size: 15pt; line-height: 1.2; margin: 6mm 0 2.2mm; break-after: avoid; }
+  p { margin: 0 0 3.2mm; }
+  ul, ol { margin: 0 0 4mm; padding-left: 5mm; }
+  li { margin-bottom: 1.6mm; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+  a { color: inherit; text-decoration: none; }
+
+  .chapter { break-before: page; }
+  .label { font-size: 8pt; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin: 0 0 3mm; }
+  .lead { font-size: 11.2pt; line-height: 1.55; color: var(--soft); max-width: 150mm; margin-bottom: 4mm; }
+  .muted { color: var(--soft); }
+  .small { font-size: 9pt; color: var(--mute); }
+
+  /* Cover */
+  .cover { height: 251mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover__top .label { margin-bottom: 0; }
+  .cover h1 { font-size: 52pt; line-height: .98; margin: 0 0 5mm; }
+  .cover h1 em { color: var(--accent); }
+  .cover__sub { font-size: 13pt; color: var(--soft); max-width: 130mm; }
+  .cover__img { width: 100%; height: auto; display: block; }
+  .cover__meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; border-top: 1px solid var(--rule); padding-top: 4mm; font-size: 9pt; }
+  .cover__meta b { display: block; font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); font-weight: 600; margin-bottom: 1mm; }
+
+  /* Contents */
+  .toc { list-style: none; padding: 0; margin: 6mm 0 0; counter-reset: toc; }
+  .toc li { display: grid; grid-template-columns: 12mm 1fr; padding: 1.7mm 0; border-bottom: 1px solid var(--rule); margin: 0; font-size: 10.4pt; }
+  .toc li span { font-family: "Cormorant Garamond", serif; font-size: 13pt; color: var(--accent); }
+
+  /* Summary cards */
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin: 6mm 0 2mm; }
+  .card { background: var(--tint); padding: 5mm; break-inside: avoid; }
+  .card h4 { margin: 0 0 2mm; font: 600 8pt "Source Sans 3", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .card p { margin: 0; font-size: 9.6pt; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 6mm; font-size: 9.4pt; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th { text-align: left; font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-weight: 600; padding: 0 3mm 2mm 0; border-bottom: 1px solid var(--ink); }
+  td { padding: 1.9mm 3mm 1.9mm 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td:first-child { font-weight: 600; width: 30%; }
+  .t-compare td:first-child { width: 24%; }
+  .t-tight { font-size: 9pt; }
+  .t-tight td { padding: 1.5mm 3mm 1.5mm 0; }
+  .t-tight td:first-child { width: 14%; }
+  .t-compare td:nth-child(2) { color: var(--soft); width: 33%; }
+
+  /* Figures */
+  figure { margin: 4mm 0 6mm; break-inside: avoid; }
+  figure img { display: block; width: 100%; border: 1px solid var(--rule); }
+  figcaption { font-size: 8.6pt; color: var(--mute); margin-top: 2mm; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+  .split--audit { grid-template-columns: 50mm 1fr; gap: 8mm; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .pair figure { margin: 0; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6mm; align-items: start; }
+  .phones img { border-radius: 3mm; }
+
+  /* Findings */
+  .findings { list-style: none; padding: 0; margin: 0; counter-reset: f; }
+  .findings li { counter-increment: f; position: relative; padding: 0 0 2.2mm 9mm; margin: 0 0 2.2mm; font-size: 9.5pt; line-height: 1.5; border-bottom: 1px solid var(--rule); break-inside: avoid; }
+  .findings li::before { content: counter(f, decimal-leading-zero); position: absolute; left: 0; top: -.5mm; font-family: "Cormorant Garamond", serif; font-size: 12.5pt; color: var(--accent); }
+  .findings b { display: block; margin-bottom: .6mm; }
+
+  /* Palette */
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; margin: 4mm 0 6mm; }
+  .sw { break-inside: avoid; }
+  .sw i { display: block; height: 13mm; border: 1px solid var(--rule); margin-bottom: 2mm; }
+  .sw b { display: block; font-size: 9pt; }
+  .sw span { display: block; font-size: 8.2pt; color: var(--soft); line-height: 1.4; }
+
+  /* Section walkthrough */
+  .walk { break-inside: avoid; margin-bottom: 7mm; }
+  .walk .split { grid-template-columns: 1.15fr 1fr; gap: 7mm; }
+  .walk h3 { margin-top: 0; }
+  .walk figure { margin: 0; }
+  .num { font-family: "Cormorant Garamond", serif; color: var(--accent); margin-right: 2mm; }
+
+  .quote { font-family: "Cormorant Garamond", serif; font-size: 16pt; line-height: 1.35; border-left: 2px solid var(--accent); padding: 1mm 0 1mm 6mm; margin: 6mm 0; color: var(--ink); break-inside: avoid; }
+  .box { border: 1px solid var(--rule); padding: 5mm 6mm; margin: 5mm 0; break-inside: avoid; }
+  .box h4 { margin: 0 0 2mm; font: 600 8pt "Source Sans 3", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .two-col { columns: 2; column-gap: 8mm; }
+  .two-col li, .two-col p { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="cover__top">
+    <p class="label">Case study</p>
+  </div>
+  <div>
+    <h1>Kraft Events<br><em>Homepage redesign</em></h1>
+    <p class="cover__sub">Repositioning a thirty year luxury event planner online: from a dated template to an editorial, image led homepage that keeps the brand, tells the story in a logical order and is built to be found.</p>
+  </div>
+  <img class="cover__img" src="img/after-hero.jpg" alt="The redesigned Kraft Events homepage hero">
+  <div class="cover__meta">
+    <div><b>Client</b>Kraft Event Management<br>kraftevents.com</div>
+    <div><b>Scope</b>Homepage redesign and build<br>Responsive HTML, CSS and JavaScript</div>
+    <div><b>Date</b>November 2026</div>
+  </div>
+</section>
+
+<!-- ============ CONTENTS + SUMMARY ============ -->
+<section class="chapter">
+  <p class="label">Contents</p>
+  <h2>In this document</h2>
+  <ol class="toc">
+    <li><span>01</span>Summary</li>
+    <li><span>02</span>The client and the brief</li>
+    <li><span>03</span>Audit of the original homepage</li>
+    <li><span>04</span>Objectives</li>
+    <li><span>05</span>Design direction: why this look</li>
+    <li><span>06</span>Information architecture: why this order</li>
+    <li><span>07</span>Section by section</li>
+    <li><span>08</span>Search, accessibility and performance</li>
+    <li><span>09</span>Mobile</li>
+    <li><span>10</span>Process and the use of AI</li>
+    <li><span>11</span>Limitations and next steps</li>
+  </ol>
+
+  <h3 style="margin-top:9mm"><span class="num">01</span>Summary</h3>
+  <p class="lead">Kraft Events plans luxury weddings, milestone celebrations and corporate events across New Jersey, New York and Palm Beach. Their work is beautiful; their homepage was not. It looked like a website template from the mid 2010s, hid its best photography in a small slider, gave no route to an enquiry and no evidence of quality.</p>
+  <div class="summary">
+    <div class="card"><h4>The problem</h4><p>A dated, template homepage with clashing colours, faint text, no proof of work and no way to enquire from the page itself.</p></div>
+    <div class="card"><h4>The approach</h4><p>An editorial, image led design built on Kraft's own brand colours and photography, arranged in the order a prospective client asks questions.</p></div>
+    <div class="card"><h4>The result</h4><p>A homepage that feels as premium as the events, gives five clear routes to an enquiry, and is structured for search with a single focused H1 and business and FAQ data.</p></div>
+  </div>
+</section>
+
+<!-- ============ CLIENT + BRIEF ============ -->
+<section class="chapter">
+  <p class="label">02</p>
+  <h2>The client and the brief</h2>
+  <h3>Who Kraft Events are</h3>
+  <p>Kraft Event Management was founded in 1996 by Jennifer Kraft, previously Director of Special Events at Christie's auction house in New York. The business is based in Basking Ridge, New Jersey, and plans events throughout New Jersey, New York City, Westchester County, Palm Beach and Miami, as well as destination events. Their services cover luxury and destination weddings, Bar and Bat Mitzvahs and other milestones, and corporate, nonprofit and fundraising events.</p>
+  <p>In 2025 Jennifer's daughter, Madeline Kraft Goldfeder, joined the business full time after more than a decade in luxury hospitality, brand experiences and commercial theatre, having supported Kraft events as a day of producer since 2014. The firm is now a mother and daughter partnership, a change the existing homepage did not mention.</p>
+  <p>Kraft does not sell packages. Every proposal is written to the scope of the individual event, and the planning team on the day is included in the fee. Their clients are, in their own words, "discerning".</p>
+
+  <h3>The brief</h3>
+  <p>Redesign the homepage only. Make it more modern and more beautiful than the current version, which the client considers outdated, and use AI to make the work faster and better. No further constraints were given, so the following were set as working rules:</p>
+  <ul>
+    <li><strong>Keep the brand recognisable.</strong> A redesign the client could adopt, not a rebrand.</li>
+    <li><strong>Use only Kraft's own photography</strong>, taken from kraftevents.com. No stock images and no AI generated imagery presented as their work.</li>
+    <li><strong>Invent nothing.</strong> Every fact, figure and line of client facing copy is drawn from Kraft's own website or public profiles.</li>
+    <li><strong>Redesign the homepage, link to the rest.</strong> Navigation points to Kraft's existing inner pages.</li>
+  </ul>
+</section>
+
+<!-- ============ AUDIT ============ -->
+<section class="chapter">
+  <p class="label">03</p>
+  <h2>Audit of the original homepage</h2>
+  <p class="lead">The original page was reviewed visually and in its code. Its problems fell into three groups: how it looked, what it said, and what it failed to do.</p>
+  <div class="split split--audit">
+    <figure>
+      <img src="img/before-full.jpg" alt="The original Kraft Events homepage, full length">
+      <figcaption>The original homepage, full length.</figcaption>
+    </figure>
+    <ol class="findings">
+      <li><b>The palette worked against luxury.</b>Bright lime green headings and buttons sat on maroon bands. The green clashed with the maroon and read as generic rather than premium.</li>
+      <li><b>Text was small and faint.</b>Body copy was set in small, low contrast grey on maroon, hard to read and visually weak.</li>
+      <li><b>The photography was hidden.</b>The best asset of an event planner appeared as a small slider of 1170 by 450 pixel crops, too small to show the quality of the work.</li>
+      <li><b>No proof of quality.</b>No portfolio, testimonials, press or named recognition, despite a PartySlate feature in 2025.</li>
+      <li><b>No route to enquire.</b>The homepage contained no form, no clickable phone number and no email link. The only enquiry form lived on the About page.</li>
+      <li><b>Out of date story.</b>The copy said "over two decades" for a firm founded in 1996, and did not mention Madeline joining as a partner.</li>
+      <li><b>Neglected details.</b>A fax number, a 2023 copyright line, a Twitter icon, and a language switcher floating over the hero.</li>
+      <li><b>Weak search signals.</b>Two H1 headings, neither naming the service or the location; a page title of "Home - Kraft Events"; image alt text that was empty or a file name.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h4>A finding inside the media library</h4>
+    <p>An inventory of all 228 files in the site's media library showed that roughly 50 genuine event photographs exist at 1400 pixels wide or more, around 20 of them at full screen size, while the homepage used only small crops. It also revealed about 30 files left over from the original WordPress theme (stock architecture, industrial and construction images) that have nothing to do with Kraft and could be removed.</p>
+  </div>
+</section>
+
+<!-- ============ OBJECTIVES ============ -->
+<section style="margin-top:10mm">
+  <p class="label">04</p>
+  <h2>Objectives</h2>
+  <p class="lead">Each objective answers one or more audit findings. Together they define what "better" means for this homepage.</p>
+  <table>
+    <thead><tr><th>Objective</th><th>What it means in practice</th><th>Answers</th></tr></thead>
+    <tbody>
+      <tr><td>Look as premium as the events</td><td>Editorial typography, generous space, refined colour, slow and deliberate motion.</td><td>Findings 01, 02</td></tr>
+      <tr><td>Lead with the photography</td><td>Full screen imagery at the right resolution, used as the design itself rather than as decoration.</td><td>Finding 03</td></tr>
+      <tr><td>Prove the quality</td><td>A visible portfolio, outside recognition, and the people behind the work.</td><td>Finding 04</td></tr>
+      <tr><td>Make enquiring effortless</td><td>Clear calls to action from the first screen, and a form on the homepage itself.</td><td>Finding 05</td></tr>
+      <tr><td>Tell the current story</td><td>Thirty years, Christie's heritage, and the mother and daughter partnership.</td><td>Findings 06, 07</td></tr>
+      <tr><td>Be found</td><td>A focused title and H1, structured data, descriptive alt text and real answers to common questions.</td><td>Finding 08</td></tr>
+      <tr><td>Stay recognisably Kraft</td><td>Keep their colours, logo wordmark and voice, refined rather than replaced.</td><td>Brief</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ DESIGN DIRECTION ============ -->
+<section class="chapter">
+  <p class="label">05</p>
+  <h2>Design direction: why this look</h2>
+  <p class="lead">The guiding idea is an editorial luxury magazine, closer in spirit to an auction catalogue than to a website template. That idea comes directly from the client: Jennifer Kraft's background is Christie's, and Kraft's clients are buying taste and judgement as much as logistics.</p>
+
+  <h3>Photography first</h3>
+  <p>For an event planner, the photographs are the product. The hero is a full screen, slowly crossfading slideshow of five of Kraft's own events, with a quiet headline in the lower left and a thin progress indicator that names each scene. Full bleed photography returns at three further points down the page, so the page never runs out of imagery.</p>
+
+  <h3>A palette taken from Kraft's own brand</h3>
+  <p>An early iteration used ivory and a darker claret. It looked refined but drifted from the brand, so the palette was rebuilt from Kraft's existing colours. The rule applied: keep every brand colour, but change the proportion each one is used in.</p>
+  <div class="swatches">
+    <div class="sw"><i style="background:#ffffff"></i><b>White</b><span>The base surface, as on the current site.</span></div>
+    <div class="sw"><i style="background:#663434"></i><b>Kraft maroon</b><span>#663434. Accent text and italic emphasis on white.</span></div>
+    <div class="sw"><i style="background:#5a2228"></i><b>Wine</b><span>The same maroon, deepened, for large surfaces. Flat #663434 looked brown at full width.</span></div>
+    <div class="sw"><i style="background:#b8936a"></i><b>Gold</b><span>Warm accent for numerals, italics on dark, and the footer wordmark.</span></div>
+    <div class="sw"><i style="background:#69bc57"></i><b>Kraft green</b><span>#69BC57, their logo green, kept as a fine signature at about one percent of the page.</span></div>
+  </div>
+  <p>The lime green was the clearest example. Removing it would have erased part of the brand; using it at full strength was the problem. It now appears only in small, deliberate details: the section numerals, the hero progress bar, a hairline reading progress indicator, the active filter dot and focus states. Used this way it reads as a signature rather than a theme colour.</p>
+
+  <h3>Typography and section labels</h3>
+  <p>Cormorant Garamond, a refined serif, carries the headlines and gives the page its editorial voice. Jost, a clean geometric sans serif, handles body text and small labels. Body text was enlarged and darkened compared with the original so it reads with confidence. Each section is introduced like a chapter in a catalogue: a Roman numeral in Kraft green, then a title in italic serif (for example "III. How we work"). This replaced a generic small capitals label with a line, which felt like a template. Sections are separated by alternating surfaces (white, wine and full bleed photography) rather than divider lines, so no two neighbouring sections share a background and every boundary is clear.</p>
+</section>
+
+<!-- ============ INFORMATION ARCHITECTURE ============ -->
+<section class="chapter">
+  <p class="label">06</p>
+  <h2>Information architecture: why this order</h2>
+  <p class="lead">The original page had no clear logic: a slogan, a paragraph, a slider, four category links, three service icons, then a footer. The redesign orders the page around the questions a prospective client asks, in the order they ask them.</p>
+  <table class="t-tight">
+    <thead><tr><th>#</th><th>Section</th><th>The visitor's question</th><th>Surface</th></tr></thead>
+    <tbody>
+      <tr><td>Hero</td><td>Distinctive events, for discerning clients</td><td>Is this my kind of planner?</td><td>Photography</td></tr>
+      <tr><td>I</td><td>What we create</td><td>What do they do, and where?</td><td>White</td></tr>
+      <tr><td>II</td><td>Selected work</td><td>Are they any good?</td><td>White</td></tr>
+      <tr><td>III</td><td>How we work</td><td>What is it like to work with them?</td><td>Wine and photography</td></tr>
+      <tr><td>IV</td><td>Meet the planners</td><td>Who will I be trusting?</td><td>White</td></tr>
+      <tr><td>Promise</td><td>"Our clients expect and receive the attention they deserve. Always."</td><td>A pause before the practical questions</td><td>Photography</td></tr>
+      <tr><td>V</td><td>Good to know</td><td>What about my practical questions?</td><td>White</td></tr>
+      <tr><td>VI</td><td>Let's begin</td><td>How do I start?</td><td>Photography</td></tr>
+      <tr><td>Footer</td><td>The KRAFT signature</td><td>Contact details and service areas</td><td>Deep wine</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Why this is more logical than before</h3>
+  <ul>
+    <li><strong>Proof follows the promise.</strong> The services are shown first, and the portfolio follows immediately, so every claim is backed by real work on the next scroll.</li>
+    <li><strong>Process before people, people before questions.</strong> Visitors learn how Kraft works, then who does the work, then get their practical concerns answered. The last step of the process shows Jennifer herself on the day, which leads directly into meeting her.</li>
+    <li><strong>The enquiry arrives when the visitor is ready.</strong> The form sits at the end, after every question has been answered, but a route to it is visible from the very first screen.</li>
+    <li><strong>The story is told briefly.</strong> The full biography belongs on the About page. The homepage keeps a short version because, for a boutique planner, the people are the product, and showing who stands behind a business supports both trust and search visibility.</li>
+  </ul>
+
+</section>
+
+<!-- ============ SECTION BY SECTION ============ -->
+<section class="chapter">
+  <p class="label">07</p>
+  <h2>Section by section</h2>
+
+  <div class="walk">
+    <div class="split">
+      <figure><img src="img/after-hero.jpg" alt="Hero section"></figure>
+      <div>
+        <h3><span class="num">Hero</span>A first impression that sells</h3>
+        <p>A full screen slideshow of five Kraft events crossfades slowly with a gentle zoom. The small line above the headline is the page's only H1, naming the service and the location for search. The headline itself, "Distinctive events, for discerning clients", is Kraft's own line, kept because it is good. Two clear actions follow: <em>Begin planning</em> and <em>View our work</em>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="walk">
+    <div class="split">
+      <figure><img src="img/after-services.jpg" alt="What we create section"></figure>
+      <div>
+        <h3><span class="num">I.</span>What we create</h3>
+        <p>Kraft's original "Extraordinary. Timeless. Yours." becomes the section heading, beside a short paragraph and a line about their exclusive access to private venues, a selling point carried over from the original page. Below, four tall photo panels (Weddings, Destination, Milestones, Corporate) expand on hover, so the offer is explained through images rather than icons.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="walk">
+    <div class="split">
+      <figure><img src="img/after-work.jpg" alt="Selected work section"></figure>
+      <div>
+        <h3><span class="num">II.</span>Selected work</h3>
+        <p>The portfolio opens with one wide featured photograph and the PartySlate 2025 recognition, set as a quiet credit rather than a badge. A filterable, magazine style grid of thirteen further events follows, with a full screen image viewer. Opening with a single image gives the visitor a pause between the service panels and the grid.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="walk">
+    <div class="split">
+      <figure><img src="img/after-chapter.jpg" alt="How we work, one of four full screen chapters"></figure>
+      <div>
+        <h3><span class="num">III.</span>How we work</h3>
+        <p>Kraft's process (Listen, Curate, Orchestrate, Be there), written from their own published answers, is presented as four full screen chapters. The photograph stays fixed while each step scrolls over it and crossfades to the next, and a small index on the right shows progress. This section was redesigned three times: a staggered layout felt scattered, and an aligned row of cards felt ordinary. Treating the process as a second hero gives it the importance it deserves, because "no packages, every event is bespoke" is Kraft's main differentiator.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="walk">
+    <div class="split">
+      <figure><img src="img/after-planners.jpg" alt="Meet the planners section"></figure>
+      <div>
+        <h3><span class="num">IV.</span>Meet the planners</h3>
+        <p>"Two generations. One vision." A large portrait of Jennifer and Madeline sits beside a short account of the founding, the Christie's heritage and the 2025 partnership. Three credentials (established 1996, Christie's New York, mother and daughter) replace a row of facts that previously floated without context.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="walk">
+    <div class="split">
+      <figure><img src="img/after-faq.jpg" alt="Questions and answers section"></figure>
+      <div>
+        <h3><span class="num">V.</span>Good to know</h3>
+        <p>Six questions with Kraft's own published answers: packages, services, day of coordination, vendor management, team size and service area. They remove common doubts just before the enquiry, and they are marked up as FAQ data so they can appear directly in search results. A framed photograph keeps the section visual.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="walk">
+    <div class="split">
+      <figure><img src="img/after-finale.jpg" alt="Let's begin enquiry section"></figure>
+      <div>
+        <h3><span class="num">VI.</span>Let's begin</h3>
+        <p>The enquiry is a full screen moment that mirrors the hero, so the page ends as strongly as it begins. The form asks only for what Kraft's existing form asks for, with the occasion chosen in one tap, and a direct phone link for those who prefer to call. Service areas are listed quietly beneath.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="walk">
+    <div class="split">
+      <figure><img src="img/after-footer.jpg" alt="Footer with the KRAFT wordmark"></figure>
+      <div>
+        <h3><span class="num">Footer</span>A signature, not an afterthought</h3>
+        <p>A large gold KRAFT wordmark across the full width, on deep wine, with navigation, service areas and contact details. The fax number, the 2023 copyright and the outdated social icon are gone. The last thing a visitor sees is the brand at its most confident.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="quote">The page now opens and closes with full screen moments, with the interactive process at its centre: a beginning, a middle and an end.</p>
+</section>
+
+<!-- ============ SEO / TECH ============ -->
+<section class="chapter">
+  <p class="label">08</p>
+  <h2>Search, accessibility and performance</h2>
+  <p class="lead">Each comparison below was measured from the code of both pages, not estimated.</p>
+  <table class="t-compare">
+    <thead><tr><th>Measure</th><th>Original homepage</th><th>Redesigned homepage</th></tr></thead>
+    <tbody>
+      <tr><td>Page title</td><td>"Home - Kraft Events"</td><td>"Luxury Wedding &amp; Event Planner in NJ &amp; NYC | Kraft Events"</td></tr>
+      <tr><td>H1 headings</td><td>Two, neither naming the service or location</td><td>One: "Luxury wedding &amp; event planners in New Jersey &amp; New York"</td></tr>
+      <tr><td>Heading structure</td><td>Irregular</td><td>One H2 per section, H3 for each service, step and question</td></tr>
+      <tr><td>Structured data</td><td>Generic Organization and WebSite (plugin default)</td><td>LocalBusiness (founder, founding date, phone, service areas) and FAQPage with six questions</td></tr>
+      <tr><td>Image alt text</td><td>Empty or file names, for example "Necker2"</td><td>Descriptive text on every content image; decorative images marked as such</td></tr>
+      <tr><td>Image dimensions</td><td>Not declared on most images</td><td>Declared on every image, so the layout does not shift while loading</td></tr>
+      <tr><td>Routes to enquire</td><td>None on the homepage</td><td>Five: hero button, header link, menu phone and email, finale form, finale phone link</td></tr>
+      <tr><td>Clickable phone and email</td><td>None</td><td>Phone and email links in menu, finale and footer</td></tr>
+      <tr><td>Proof of quality</td><td>None</td><td>Featured image, 13 portfolio images, PartySlate 2025 recognition</td></tr>
+      <tr><td>Script files</td><td>29 script tags (WordPress, Elementor and plugins)</td><td>One small script with no libraries, plus two blocks of structured data</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Accessibility</h3>
+  <ul class="two-col">
+    <li>Real text throughout; no text set inside images.</li>
+    <li>Every interactive element works by keyboard, with visible focus states.</li>
+    <li>The FAQ uses native expandable elements that assistive technology understands.</li>
+    <li>A skip link, labelled navigation and labelled form fields.</li>
+    <li>Motion is reduced automatically for visitors who ask their device for less motion.</li>
+    <li>Text over photography sits on graded shading for legible contrast.</li>
+  </ul>
+
+  <h3>Performance</h3>
+  <p>Every photograph was resized from the site's own originals to the size it is displayed at, without upscaling, and compressed. Only the first hero image loads immediately; every image further down loads as the visitor approaches it. The page itself (HTML, CSS and JavaScript) totals under 90 KB, and uses no framework or third party library beyond two web fonts.</p>
+</section>
+
+<!-- ============ MOBILE ============ -->
+<section style="margin-top:10mm">
+  <p class="label">09</p>
+  <h2>Mobile</h2>
+  <p class="lead">Most visitors to a wedding planner's site arrive on a phone, so every section was designed and tested at phone width, not only scaled down.</p>
+  <div class="phones">
+    <figure><img src="img/mobile-hero.jpg" alt="Hero on a phone"><figcaption>The hero on a phone. The H1 shortens to fit; actions stay large and easy to tap.</figcaption></figure>
+    <figure><img src="img/mobile-chapter.jpg" alt="How we work on a phone"><figcaption>"How we work" keeps its full screen chapters, with text placed low over a darker shade.</figcaption></figure>
+    <div>
+      <h3 style="margin-top:0">What changes on small screens</h3>
+      <ul>
+        <li>The four service panels become stacked photo cards with their text always visible, since phones have no hover.</li>
+        <li>The portfolio becomes a two column grid with captions always shown.</li>
+        <li>The FAQ photograph moves above the questions.</li>
+        <li>The enquiry form becomes a single column with a full width button.</li>
+        <li>The header simplifies to the wordmark and a menu button.</li>
+        <li>Nothing scrolls sideways at 390 pixels wide, which was checked in the browser for every section.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS + AI ============ -->
+<section class="chapter">
+  <p class="label">10</p>
+  <h2>Process and the use of AI</h2>
+  <p class="lead">AI was used as a working partner throughout: to research, audit, build and test far faster than would otherwise be possible. Direction, taste and every final decision stayed human.</p>
+
+  <table>
+    <thead><tr><th>Stage</th><th>How AI was used</th></tr></thead>
+    <tbody>
+      <tr><td>Research</td><td>Gathered the client's history from their website, PartySlate and public profiles, and cross checked facts, for example the founding year (1996 on Kraft's site, 1997 on PartySlate).</td></tr>
+      <tr><td>Audit</td><td>Read the original homepage's content and code, captured a full page screenshot, and measured headings, alt text, structured data and contact routes.</td></tr>
+      <tr><td>Image inventory</td><td>Listed all 228 files in the media library, measured each one, built visual contact sheets, and separated real event photography from theme leftovers. This found the high resolution photographs the homepage was not using.</td></tr>
+      <tr><td>Build</td><td>Wrote the HTML, CSS and JavaScript, resized and compressed every photograph, and drafted copy from Kraft's own published wording.</td></tr>
+      <tr><td>Testing</td><td>Drove a browser at desktop, tablet and phone widths after every change, checked interactions by script, and caught real bugs, including a script error that froze the intro screen and a photo caption that did not match its image.</td></tr>
+      <tr><td>Documentation</td><td>Captured the screenshots in this document and assembled this case study.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Where human judgement shaped the result</h3>
+  <p>The design improved through more than a dozen review rounds. Several decisions came from looking critically at the work rather than from the first output:</p>
+  <ul>
+    <li>Removing a decorative star taken from a reference site, which did not belong to Kraft.</li>
+    <li>Returning from an ivory palette to Kraft's own white, maroon and green, so the brand was refined rather than replaced.</li>
+    <li>Rewriting all copy to remove a mechanical, AI sounding style, including dashes and stock phrases.</li>
+    <li>Reordering the page so proof follows the offer, and separating sections with surfaces instead of lines.</li>
+    <li>Redesigning "How we work" three times until it carried the weight of Kraft's main differentiator.</li>
+    <li>Noticing that the lower half of the page lost its elegance, and rebuilding it so the quality lasts to the footer.</li>
+  </ul>
+
+  <div class="box">
+    <h4>What AI was deliberately not used for</h4>
+    <p>No AI generated images were used, because presenting invented events as a real planner's portfolio would be misleading. No testimonials were written, because none exist on Kraft's site. Every fact on the page can be traced to Kraft's own website or to a public profile.</p>
+  </div>
+</section>
+
+<!-- ============ LIMITATIONS ============ -->
+<section style="margin-top:10mm">
+  <p class="label">11</p>
+  <h2>Limitations and next steps</h2>
+  <h3>Limitations of this concept</h3>
+  <ul>
+    <li><strong>The enquiry form is not connected.</strong> It validates and confirms on screen, but nothing is sent. It would connect to Kraft's existing form handler or a service of their choice.</li>
+    <li><strong>Only the homepage was redesigned.</strong> Navigation links to Kraft's current inner pages, which still use the old design.</li>
+    <li><strong>Photography is limited to what is on the site.</strong> Some portfolio images are only 1200 pixels wide. Original files from Kraft's photographers would make every image sharper.</li>
+    <li><strong>No testimonials.</strong> Kraft has client reviews on PartySlate; with permission, two or three short quotes would strengthen the proof section.</li>
+    <li><strong>Tested in a desktop browser.</strong> Phone and tablet layouts were checked at their widths in the browser, not on physical devices.</li>
+  </ul>
+
+  <h3>Recommended next steps</h3>
+  <ol>
+    <li>Connect the enquiry form and add analytics to measure enquiries from the homepage.</li>
+    <li>Carry the design system (palette, typography, section labels) through the inner pages.</li>
+    <li>Request original high resolution photography and permission to quote client reviews.</li>
+    <li>Remove the theme leftover images from the media library and correct the founding year where it differs.</li>
+    <li>Run real device testing and a performance audit once the site is hosted.</li>
+  </ol>
+
+  <p class="quote" style="margin-top:12mm">Kraft Events has spent thirty years creating events for discerning clients. The redesigned homepage aims to show that, before a single word is read.</p>
+</section>
+
+</body>
+</html>

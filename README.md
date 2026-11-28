@@ -39,6 +39,7 @@ Import the repository with the default settings: Framework Preset **Other**, no 
 ## Notes
 
 - All photography comes from kraftevents.com. No stock or AI generated images are used.
+- Photos are WebP in two or three widths each (`name-800.webp`, `name-1400.webp`, ...), and each device downloads only the size it needs. Images are cached for a year, so replace a photo under a new file name rather than overwriting it.
 - The enquiry form validates and confirms on screen but is not connected to a backend.
 - Navigation links point to Kraft's existing inner pages, as only the homepage was redesigned.
 

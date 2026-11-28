@@ -698,3 +698,12 @@ body.is-ready .hero__nav[data-hero-in] { transition-delay: 1.4s; }
   html { scroll-behavior: auto; }
   .hero__slide.is-active img { animation: none; transform: none; }
 }
+
+/* ---------- Image loading ---------- */
+/* Soft placeholders in brand tones while photos load, then a gentle fade in.
+   An animation (not a transition) so it never fights the hover transitions on images. */
+.panel, .bleed, .finale__bg, .journey__stage { background-color: var(--wine-deep); }
+.story__main, .story__inset, .faq__img, .work__feature-img, .tile { background-color: var(--paper-2); }
+img.fade-in { opacity: 0; }
+img.fade-in.is-loaded { animation: imgIn .9s ease forwards; }
+@keyframes imgIn { from { opacity: 0; } to { opacity: 1; } }

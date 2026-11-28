@@ -5,5 +5,15 @@
     { "source": "/case-study", "destination": "/case-study/Kraft-Events-Homepage-Case-Study.pdf" },
     { "source": "/case-study/:path*", "destination": "/case-study/:path*" },
     { "source": "/:path*", "destination": "/kraft-redesign/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/:path*",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(styles.css|main.js)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
   ]
 }

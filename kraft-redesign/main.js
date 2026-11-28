@@ -11,6 +11,15 @@
     body.classList.remove('is-loading');
     setTimeout(() => $('.curtain')?.remove(), 1600);
   };
+  /* ---------- Photos fade in as they arrive instead of popping in ---------- */
+  $$('img[loading="lazy"]').forEach((img) => {
+    if (img.complete && img.naturalWidth) return;
+    img.classList.add('fade-in');
+    const done = () => img.classList.add('is-loaded');
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+  });
+
   const firstHero = $('.hero__slide img');
   const minShow = reduceMotion ? 0 : 1300;
   const start = performance.now();
@@ -30,7 +39,13 @@
 
   const loadSlide = (i) => {
     const img = $('img', slides[i]);
-    if (img && img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+    if (img && img.dataset.src) {
+      // set sizes and srcset before src so the browser picks the right width first time
+      if (img.dataset.sizes) img.sizes = img.dataset.sizes;
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+      delete img.dataset.src; delete img.dataset.srcset; delete img.dataset.sizes;
+    }
   };
 
   const show = (i) => {
@@ -217,7 +232,9 @@
   const visibleTiles = () => tiles.filter((t) => !t.classList.contains('is-hidden'));
   const renderLb = () => {
     const t = visibleTiles()[lbIndex]; const img = $('img', t);
-    lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lbCap.textContent = $('figcaption', t).textContent;
+    // the viewer is full screen, so use the largest width in the srcset
+    const largest = (img.getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0];
+    lbImg.src = largest || img.currentSrc || img.src; lbImg.alt = img.alt; lbCap.textContent = $('figcaption', t).textContent;
   };
   const openLb = (t) => {
     lastFocus = document.activeElement;

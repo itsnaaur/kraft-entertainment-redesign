@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/kraft-redesign/index.html" },
+    { "source": "/case-study", "destination": "/case-study/Kraft-Events-Homepage-Case-Study.pdf" },
+    { "source": "/case-study/:path*", "destination": "/case-study/:path*" },
+    { "source": "/:path*", "destination": "/kraft-redesign/:path*" }
+  ]
+}

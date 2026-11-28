@@ -22,6 +22,10 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
+## Deploy on Vercel
+
+Import the repository with the default settings: Framework Preset **Other**, no build command, Root Directory left as the repository root. The included `vercel.json` serves the homepage at `/` and the case study PDF at `/case-study`.
+
 ## Highlights
 
 - Full screen hero slideshow of Kraft's own events
